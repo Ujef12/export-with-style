@@ -4,7 +4,7 @@ qgisMinimumVersion=3.22
 qgisMaximumVersion=3.99
 description=Adds Retain Symbology & Color and Retain Labels options directly to QGIS's default Export (Save As) panel for all vector and raster formats.
 about=Export with Style integrates seamlessly into QGIS's native right-click Export (Save Features As... / Save As...) and Layer -> Save As... dialogs without altering your workflow. It preserves vector and raster symbology, color ramps, opacity, blending, and labels across GeoPackage, Shapefile, GeoJSON, FlatGeobuf, KML, GeoTIFF, IMG, and all other QGIS-supported formats via GeoPackage/SpatiaLite layer_styles embedding, standard .qml/.sld sidecars (auto-loaded in any QGIS without requiring the plugin), OGR feature styles, and rendered RGB raster export.
-version=1.0.0
+version=1.0.1
 author=Ujef Shekh
 email=shaikhhujefa77@gmail.com
 homepage=https://github.com/Ujef12/export-with-style
@@ -17,7 +17,10 @@ tags=export,symbology,style,labels,geopackage,vector,raster,qml,sld
 experimental=False
 deprecated=False
 hasProcessingProvider=False
-changelog=1.0.0
+supportsQt6=True
+changelog=1.0.1
+ - Fix Qt6 scoped enum compatibility across exporter_core.py, dialogs.py, and plugin.py.
+ 1.0.0
  - Initial release: native Export dialog integration for Vector and Raster layers.
  - Retains symbology, color ramps, opacity, blending, and labels across all QGIS formats.
  - Supports GeoPackage/SpatiaLite embedded layer_styles, standard .qml/.sld sidecars, Shapefile DBF field truncation remapping, and Batch Export.

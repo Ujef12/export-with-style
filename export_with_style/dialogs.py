@@ -622,9 +622,9 @@ class BatchStyledExportDialog(QDialog):
             if isinstance(lyr, QgsVectorLayer):
                 if single_gpkg:
                     action = (
-                        QgsVectorFileWriter.CreateOrOverwriteFile
+                        QgsVectorFileWriter.ActionOnExistingFile.CreateOrOverwriteFile
                         if (gpkg_first_vec and not os.path.exists(dest))
-                        else QgsVectorFileWriter.CreateOrOverwriteLayer
+                        else QgsVectorFileWriter.ActionOnExistingFile.CreateOrOverwriteLayer
                     )
                     gpkg_first_vec = False
                     req = VectorExportRequest(

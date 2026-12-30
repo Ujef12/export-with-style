@@ -107,7 +107,7 @@ class NativeSaveAsDialogInterceptor(QObject):
                     QgsMessageLog.logMessage(
                         f"Signal disconnect skipped during cleanup: {exc}",
                         LOG_TAG,
-                        Qgis.Info,
+                        Qgis.MessageLevel.Info,
                     )
 
     def _on_task_added(self, _task_id: int) -> None:
@@ -115,7 +115,7 @@ class NativeSaveAsDialogInterceptor(QObject):
             job.seen_task = True
 
     def _on_task_status_changed(self, _task_id: int, status: int) -> None:
-        if status == QgsTask.Terminated:
+        if status == QgsTask.TaskStatus.Terminated:
             for job in self._pending_jobs:
                 job.task_failed = True
 
@@ -154,7 +154,7 @@ class NativeSaveAsDialogInterceptor(QObject):
             QgsMessageLog.logMessage(
                 f"Failed to attach Export with Style controls: {exc}",
                 LOG_TAG,
-                Qgis.Warning,
+                Qgis.MessageLevel.Warning,
             )
         return False
 
@@ -366,7 +366,7 @@ class NativeSaveAsDialogInterceptor(QObject):
             QgsMessageLog.logMessage(
                 f"Post-export style application failed: {exc}",
                 LOG_TAG,
-                Qgis.Warning,
+                Qgis.MessageLevel.Warning,
             )
             self._plugin.iface.messageBar().pushWarning(
                 LOG_TAG, f"Exported file, but style retention hit a warning: {exc}"
@@ -472,7 +472,7 @@ class ExportWithStylePlugin:
             QgsMessageLog.logMessage(
                 f"currentLayerChanged disconnect skipped on unload: {exc}",
                 LOG_TAG,
-                Qgis.Info,
+                Qgis.MessageLevel.Info,
             )
 
         for act in self._actions:

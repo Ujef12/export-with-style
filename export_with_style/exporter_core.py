@@ -70,7 +70,7 @@ class VectorExportRequest:
     layer_options: List[str] = field(default_factory=list)
     persist_metadata: bool = False
     action_on_existing_file: QgsVectorFileWriter.ActionOnExistingFile = (
-        QgsVectorFileWriter.CreateOrOverwriteFile
+        QgsVectorFileWriter.ActionOnExistingFile.CreateOrOverwriteFile
     )
     symbology_export: Optional[Qgis.FeatureSymbologyExport] = None
     symbology_scale: float = 1000.0
@@ -149,16 +149,21 @@ def compute_style_categories(
 ) -> Optional[QgsMapLayer.StyleCategories]:
     """Build the QgsMapLayer.StyleCategories bitmask for the requested options."""
     if is_raster:
-        return QgsMapLayer.AllStyleCategories if retain_symbology else None
+        return (
+            QgsMapLayer.StyleCategory.AllStyleCategories
+            if retain_symbology
+            else None
+        )
 
     if retain_symbology and retain_labels:
-        return QgsMapLayer.AllStyleCategories
+        return QgsMapLayer.StyleCategory.AllStyleCategories
     if retain_symbology and not retain_labels:
         return QgsMapLayer.StyleCategories(
-            int(QgsMapLayer.AllStyleCategories) & ~int(QgsMapLayer.Labeling)
+            QgsMapLayer.StyleCategory.AllStyleCategories
+            & ~QgsMapLayer.StyleCategory.Labeling
         )
     if not retain_symbology and retain_labels:
-        return QgsMapLayer.StyleCategories(QgsMapLayer.Labeling)
+        return QgsMapLayer.StyleCategories(QgsMapLayer.StyleCategory.Labeling)
     return None
 
 
@@ -328,7 +333,7 @@ def _apply_style_to_exported_db_layer(
                 QgsMessageLog.logMessage(
                     f"Temporary QML cleanup skipped: {exc}",
                     "Export with Style",
-                    Qgis.Info,
+                    Qgis.MessageLevel.Info,
                 )
 
 
@@ -549,7 +554,7 @@ def export_vector_with_style(
     err, err_msg, new_filename, new_layer = QgsVectorFileWriter.writeAsVectorFormatV3(
         layer, request.output_path, tx_ctx, opts
     )
-    if err != QgsVectorFileWriter.NoError:
+    if err != QgsVectorFileWriter.WriterError.NoError:
         return ExportResult(
             False,
             new_filename or request.output_path,
@@ -659,7 +664,7 @@ def export_raster_with_style(
             )
 
     res = fw.writeRaster(pipe, n_cols, n_rows, out_extent, out_crs, tx_ctx)
-    if res != QgsRasterFileWriter.NoError:
+    if res != QgsRasterFileWriter.WriterError.NoError:
         return ExportResult(
             False,
             request.output_path,
