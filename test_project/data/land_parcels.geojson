@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"name": "land_parcels",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "parcel_name": "North Forest", "land_use_category": "Forest", "area_ha": 12.5 }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 77.0, 28.0 ], [ 77.1, 28.0 ], [ 77.1, 28.1 ], [ 77.0, 28.1 ], [ 77.0, 28.0 ] ] ] } },
+{ "type": "Feature", "properties": { "parcel_name": "River Farm", "land_use_category": "Agriculture", "area_ha": 8.2 }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 77.12, 28.0 ], [ 77.22, 28.0 ], [ 77.22, 28.1 ], [ 77.12, 28.1 ], [ 77.12, 28.0 ] ] ] } },
+{ "type": "Feature", "properties": { "parcel_name": "Town Center", "land_use_category": "Urban", "area_ha": 5.4 }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 77.0, 28.12 ], [ 77.1, 28.12 ], [ 77.1, 28.22 ], [ 77.0, 28.22 ], [ 77.0, 28.12 ] ] ] } }
+]
+}

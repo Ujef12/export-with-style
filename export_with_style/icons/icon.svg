@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b4332"/>
+      <stop offset="100%" stop-color="#2d6a4f"/>
+    </linearGradient>
+    <linearGradient id="layerGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#58b368"/>
+      <stop offset="50%" stop-color="#f4a261"/>
+      <stop offset="100%" stop-color="#e76f51"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#f77f00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base rounded badge -->
+  <rect x="8" y="8" width="112" height="112" rx="22" fill="url(#cardBg)"/>
+
+  <!-- Styled map stack (color ramp + vector geometry) -->
+  <path d="M26 36 L72 24 L86 64 L40 76 Z" fill="url(#layerGrad)" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M36 52 Q52 38 72 48" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="48" cy="58" r="5.5" fill="#ffffff"/>
+
+  <!-- Label tag badge ("Aa") -->
+  <rect x="74" y="18" width="38" height="28" rx="7" fill="#ffffff" stroke="#1b4332" stroke-width="2.5"/>
+  <text x="93" y="38" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#1b4332">Aa</text>
+
+  <!-- Bold export arrow -->
+  <path d="M32 96 L84 96" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+  <path d="M72 80 L98 96 L72 112" fill="none" stroke="url(#arrowGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
